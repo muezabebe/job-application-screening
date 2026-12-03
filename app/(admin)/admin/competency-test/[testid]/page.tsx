@@ -1,11 +1,12 @@
+
 import prisma from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ClipboardList } from "lucide-react";
 
 import CreateQuestionForm from "./_components/CreateQuestionForm";
-import DeleteQuestionButton from "./_components/DeleteQuestionButton";
+import QuestionsSection from "./_components/QuestionsSection";
 import { EditTestForm } from "../_components/EditTestForm";
-import AssignTestForm from "../_components/AssignTestForm";
 
 interface TestDetailsPageProps {
   params: Promise<{
@@ -43,8 +44,6 @@ export default async function TestDetailsPage({
           options: true,
         },
       },
-
-      // Fetch connected job postings
       jobs: {
         select: {
           id: true,
@@ -52,8 +51,6 @@ export default async function TestDetailsPage({
           departments: true,
         },
       },
-
-      // Count assignments
       _count: {
         select: {
           assignments: true,
@@ -119,13 +116,12 @@ export default async function TestDetailsPage({
         jobs={jobs}
       />
 
-      {/* =====================================================
-          TEST HEADER
-      ===================================================== */}
-
+      {/* TEST HEADER */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900">{test.title}</h1>
+          <h1 className="text-2xl font-bold text-zinc-900">
+            {test.title}
+          </h1>
 
           <p className="mt-2 text-sm text-zinc-500">
             {test.description || "No description provided."}
@@ -145,10 +141,7 @@ export default async function TestDetailsPage({
         </span>
       </div>
 
-      {/* =====================================================
-          TEST STATISTICS
-      ===================================================== */}
-
+      {/* TEST STATISTICS */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-lg border bg-white p-4">
           <p className="text-sm text-zinc-500">Duration</p>
@@ -172,10 +165,7 @@ export default async function TestDetailsPage({
         </div>
       </div>
 
-      {/* =====================================================
-          CONNECTED JOB POSTINGS
-      ===================================================== */}
-
+      {/* CONNECTED JOB POSTINGS */}
       <section className="rounded-lg border bg-white p-5">
         <h2 className="text-lg font-semibold text-zinc-900">
           Connected Job Postings
@@ -199,70 +189,31 @@ export default async function TestDetailsPage({
           </div>
         )}
 
+        <div className="mt-4 flex justify-end">
+          <Link
+            href={`${test.id}/submissions`}
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          >
+            <ClipboardList size={18} />
+            View Submissions
+          </Link>
+        </div>
+
         <p className="mt-3 text-xs text-zinc-500">
           Applicants who apply for connected jobs automatically receive this
           test when it is published.
         </p>
       </section>
 
-      {/* =====================================================
-          QUESTIONS
-      ===================================================== */}
+      {/* QUESTIONS: COLLAPSE ALL + INDIVIDUAL QUESTIONS */}
+      <QuestionsSection
+        questions={test.questions}
+        hasAssignments={hasAssignments}
+        testStatus={test.status}
+        testId={test.id}
+      />
 
-      <section className="rounded-lg border bg-white p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold text-zinc-900">Questions</h2>
-
-          <span className="text-sm text-zinc-500">
-            {test.questions.length} total
-          </span>
-        </div>
-
-        {test.questions.length === 0 ? (
-          <p className="mt-4 rounded-lg bg-zinc-50 p-4 text-sm text-zinc-500">
-            No questions have been added yet.
-          </p>
-        ) : (
-          <div className="mt-4 space-y-3">
-            {test.questions.map((question) => (
-              <div
-                key={question.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-zinc-200 p-4"
-              >
-                <div className="min-w-0">
-                  <p className="font-medium text-zinc-900">
-                    {question.order}. {question.question}
-                  </p>
-
-                  <p className="mt-1 text-xs text-zinc-500">
-                    {question.type.replace("_", " ")} · {question.points} points
-                  </p>
-
-                  {question.options.length > 0 && (
-                    <ul className="mt-2 space-y-1">
-                      {question.options.map((option) => (
-                        <li key={option.id} className="text-sm text-zinc-600">
-                          • {option.text}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                {!hasAssignments && (
-                  <DeleteQuestionButton questionId={question.id} />
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-        {test.status === "PUBLISHED" && <AssignTestForm testId={test.id} />}
-      </section>
-
-      {/* =====================================================
-          ADD QUESTION
-      ===================================================== */}
-
+      {/* ADD QUESTION */}
       {!hasAssignments ? (
         <CreateQuestionForm testId={test.id} />
       ) : (

@@ -108,10 +108,6 @@ export default function CandidateApplyForm({
     }
 
     if (currentStep === 3) {
-      if (!documentFile) {
-        setFormStatus({ type: "error", message: "Please upload your merged PDF document (Resume + Certificates)." })
-        return false
-      }
       if (!formData.bioSummary.trim()) {
         setFormStatus({ type: "error", message: "Professional bio is required." })
         return false

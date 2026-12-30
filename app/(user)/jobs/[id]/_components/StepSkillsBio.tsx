@@ -1,14 +1,14 @@
-import { ChangeEvent } from "react"
+import { ChangeEvent } from "react";
 
 interface StepSkillsBioProps {
-  bioSummary: string
-  skillsInput: string
-  skillsList: string[]
-  documentFile: File | null // Updated: single combined PDF file prop
-  onFileChange: (e: ChangeEvent<HTMLInputElement>) => void
-  onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
-  onAddSkill: () => void
-  onRemoveSkill: (skill: string) => void
+  bioSummary: string;
+  skillsInput: string;
+  skillsList: string[];
+  documentFile: File | null; // Updated: single combined PDF file prop
+  onFileChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onAddSkill: () => void;
+  onRemoveSkill: (skill: string) => void;
 }
 
 export default function StepSkillsBio({
@@ -26,18 +26,22 @@ export default function StepSkillsBio({
       {/* File Upload Section */}
       <div>
         <label className="block text-xs font-semibold text-zinc-700 mb-1">
-          Upload Application Document (Merged Resume & Certificates PDF) *
+          Upload Application Document (PDF, DOC, DOCX, or Image) *
         </label>
+
         <input
           type="file"
+          required
           name="documentsFile"
-          accept=".pdf"
+          accept=".pdf,.doc,.docx,image/*"
           onChange={onFileChange}
           className="w-full text-xs text-zinc-600 border border-zinc-200 rounded-lg p-2 bg-zinc-50 file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
         />
+
         {documentFile && (
           <p className="mt-1 text-[11px] font-medium text-emerald-600">
-            Selected: {documentFile.name} ({(documentFile.size / 1024 / 1024).toFixed(2)} MB)
+            Selected: {documentFile.name} (
+            {(documentFile.size / 1024 / 1024).toFixed(2)} MB)
           </p>
         )}
       </div>
@@ -68,7 +72,9 @@ export default function StepSkillsBio({
             name="skillsInput"
             value={skillsInput}
             onChange={onChange}
-            onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), onAddSkill())}
+            onKeyDown={(e) =>
+              e.key === "Enter" && (e.preventDefault(), onAddSkill())
+            }
             placeholder="Add a skill (e.g. Next.js, PostgreSQL)"
             className="flex-1 p-2 text-xs border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
           />
@@ -101,5 +107,5 @@ export default function StepSkillsBio({
         </div>
       </div>
     </div>
-  )
+  );
 }

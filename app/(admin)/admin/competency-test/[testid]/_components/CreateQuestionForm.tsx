@@ -3,7 +3,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { QuestionType } from "@prisma/client";
+import { QuestionType } from "@/types/question";
 import { createTestQuestion } from "@/app/actions/adminActions";
 
 interface Props {

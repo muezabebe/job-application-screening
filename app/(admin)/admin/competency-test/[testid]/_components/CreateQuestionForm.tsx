@@ -3,7 +3,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { QuestionType } from "@/types/question";
+import { QuestionType } from "@/types/prisma-enums";
 import { createTestQuestion } from "@/app/actions/adminActions";
 
 interface Props {
@@ -19,7 +19,7 @@ export default function CreateQuestionForm({ testId }: Props) {
   const router = useRouter();
 
   const [question, setQuestion] = useState("");
-  const [type, setType] = useState<QuestionType>(
+  const [type, setType] = useState<(typeof QuestionType)[keyof typeof QuestionType]>(
     QuestionType.MULTIPLE_CHOICE
   );
   const [points, setPoints] = useState(1);
@@ -35,7 +35,9 @@ export default function CreateQuestionForm({ testId }: Props) {
     type === QuestionType.MULTIPLE_CHOICE ||
     type === QuestionType.TRUE_FALSE;
 
-  function changeType(value: QuestionType) {
+  function changeType(
+    value: (typeof QuestionType)[keyof typeof QuestionType]
+  ) {
     setType(value);
 
     if (value === QuestionType.TRUE_FALSE) {
@@ -137,7 +139,11 @@ export default function CreateQuestionForm({ testId }: Props) {
           </label>
           <select
             value={type}
-            onChange={e => changeType(e.target.value as QuestionType)}
+            onChange={e =>
+              changeType(
+                e.target.value as (typeof QuestionType)[keyof typeof QuestionType]
+              )
+            }
             className="w-full rounded-lg border p-3"
           >
             <option value={QuestionType.MULTIPLE_CHOICE}>Multiple Choice</option>

@@ -6,7 +6,7 @@ import {
   adminUpdateApplicationStatus,
   adminDeleteApplication,
 } from "@/app/actions/adminActions";
-import { ApplicationStatus } from "@prisma/client";
+import { ApplicationStatus } from "@/types/prisma-enums";
 import { AdminSearchComponent } from "./Search";
 import { getStatusBadgeStyle } from "../utils/StatusBadge";
 import { ApplicationRow } from "./ApplicationRow";
@@ -53,7 +53,7 @@ export function ApplicationsTable({
   ) => {
     if (
       !Object.values(ApplicationStatus).includes(
-        newStatus as ApplicationStatus
+        newStatus as (typeof ApplicationStatus)[keyof typeof ApplicationStatus]
       )
     ) {
       alert("Invalid application status.");
@@ -63,7 +63,7 @@ export function ApplicationsTable({
     startTransition(async () => {
       const result = await adminUpdateApplicationStatus(
         applicationId,
-        newStatus as ApplicationStatus
+        newStatus as (typeof ApplicationStatus)[keyof typeof ApplicationStatus]
       );
 
       if (result?.success) {

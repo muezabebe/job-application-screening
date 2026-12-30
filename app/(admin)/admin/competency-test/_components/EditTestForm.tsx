@@ -3,7 +3,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CompetencyTestStatus } from "@prisma/client";
+import { CompetencyTestStatus } from "@/types/prisma-enums";
 import { Settings, Pencil, X, Save } from "lucide-react";
 import { updateCompetencyTest } from "@/app/actions/adminActions";
 
@@ -19,7 +19,7 @@ interface EditTestFormProps {
     title: string;
     description: string | null;
     duration: number;
-    status: CompetencyTestStatus;
+    status: (typeof CompetencyTestStatus)[keyof typeof CompetencyTestStatus];
     jobs: {
       id: string;
     }[];
@@ -216,7 +216,7 @@ export function EditTestForm({ test, jobs }: EditTestFormProps) {
                   onChange={(event) =>
                     setFormData({
                       ...formData,
-                      status: event.target.value as CompetencyTestStatus,
+                      status: event.target.value as (typeof CompetencyTestStatus)[keyof typeof CompetencyTestStatus],
                     })
                   }
                   className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"

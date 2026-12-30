@@ -10,6 +10,64 @@ datasource db {
 // ==========================================
 // ENUMS
 // ==========================================
+
+enum UserRole {
+  ADMIN
+  APPLICANT
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  SCREENED
+  SHORTLISTED
+  INTERVIEWING
+  HIRED
+  REJECTED
+  RESERVE_1
+  RESERVE_2
+  RESERVE_3
+}
+
+enum MatchRating {
+  HIGH
+  MEDIUM
+  LOW
+  UNQUALIFIED
+}
+
+// Competency Test Enums
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+  SHORT_ANSWER
+  ESSAY
+}
+
+enum CompetencyTestStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum TestAssignmentStatus {
+  ASSIGNED
+  IN_PROGRESS
+  SUBMITTED
+  GRADED
+  EXPIRED
+}
+
+// ==========================================
+// EXISTING MODELS
+// ==========================================
+
 model User {
   id            String     @id @default(cuid())
   name          String?

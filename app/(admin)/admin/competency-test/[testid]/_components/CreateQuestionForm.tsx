@@ -4,7 +4,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { QuestionType } from "@/types/prisma-enums";
-import { createTestQuestion } from "@/app/actions/adminActions";
+import { createTestQuestion } from "@/app/actions/adminActions/test-questions";
 
 interface Props {
   testId: string;
